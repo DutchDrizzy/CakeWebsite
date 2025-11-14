@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BakerBots - Delicious Cakes</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-background-image">
+            <img src="assets/ChocolateCake1.jpg" alt="Chocolate Cake Background" class="header-cake-image">
+        </div>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>BakerBots</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#cakes">Cakes</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h2>Welcome to BakerBots</h2>
+                <p>Discover our collection of beautifully crafted cakes</p>
+            </div>
+        </section>
+
+        <section id="cakes" class="cakes-section">
+            <h2>Our Cakes</h2>
+            <div class="cakes-grid">
+                <div class="cake-item">
+                    <model-viewer 
+                        src="assets/flower-cake.glb" 
+                        alt="Flower Cake" 
+                        camera-controls 
+                        auto-rotate 
+                        class="cake-model">
+                    </model-viewer>
+                    <h3>Flower Cake</h3>
+                    <p>Elegant floral design</p>
+                </div>
+                <div class="cake-item">
+                    <model-viewer 
+                        src="assets/Macarons-cake.glb" 
+                        alt="Macarons Cake" 
+                        camera-controls 
+                        auto-rotate 
+                        class="cake-model">
+                    </model-viewer>
+                    <h3>Macarons Cake</h3>
+                    <p>Delicious macaron decoration</p>
+                </div>
+                <div class="cake-item">
+                    <model-viewer 
+                        src="assets/pear-cake.glb" 
+                        alt="Pear Cake" 
+                        camera-controls 
+                        auto-rotate 
+                        class="cake-model">
+                    </model-viewer>
+                    <h3>Pear Cake</h3>
+                    <p>Fresh pear flavors</p>
+                </div>
+                <div class="cake-item">
+                    <model-viewer 
+                        src="assets/strawberry.glb" 
+                        alt="Strawberry Cake" 
+                        camera-controls 
+                        auto-rotate 
+                        class="cake-model">
+                    </model-viewer>
+                    <h3>Strawberry Cake</h3>
+                    <p>Sweet strawberry delight</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <h2>About Us</h2>
+            <p>We create beautiful and delicious cakes for all occasions.</p>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2>Contact Us</h2>
+            <p>Get in touch to order your perfect cake!</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BakerBots</h3>
+                <p>Creating sweet memories since 2024</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#cakes">Cakes</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@cakedelights.com</p>
+                <p>Phone: (555) 123-4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 BakerBots. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
