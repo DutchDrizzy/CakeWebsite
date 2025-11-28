@@ -29,6 +29,18 @@
     <!-- Main Content -->
     <main class="main-content">
         <section id="home" class="hero-section">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="assets/Cake1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero-mascot-2-scroll" aria-hidden="true">
+                <img 
+                    id="hero-mascot-2-sprite" 
+                    src="assets/Mascot 2/Mascot 2_00000.png" 
+                    alt="" 
+                    loading="lazy"
+                >
+            </div>
             <div class="hero-content">
                 <h2>Welcome to BakerBots</h2>
                 <p>Discover our collection of beautifully crafted cakes</p>
@@ -85,14 +97,34 @@
             </div>
         </section>
 
-        <section id="about" class="about-section">
-            <h2>About Us</h2>
-            <p>We create beautiful and delicious cakes for all occasions.</p>
-        </section>
-
-        <section id="contact" class="contact-section">
-            <h2>Contact Us</h2>
-            <p>Get in touch to order your perfect cake!</p>
+        <section id="about" class="about-contact-section">
+            <div class="info-grid">
+                <div class="scroll-animation-section" aria-label="BakerBots black and white cake animation">
+                    <div class="scroll-animation-wrapper">
+                        <img 
+                            id="cake-scroll-sprite" 
+                            src="assets/CakeBW1/CakeBW1_00000.png" 
+                            alt="Stylized cake animation frame"
+                            loading="lazy"
+                        >
+                    </div>
+                    <p class="scroll-hint">Scroll to animate</p>
+                </div>
+                <div class="info-content">
+                    <article class="info-card">
+                        <h2>About Us</h2>
+                        <p>We create beautiful and delicious cakes for all occasions.</p>
+                    </article>
+                    <article id="contact" class="info-card contact-card">
+                        <h2>Contact Us</h2>
+                        <p>Get in touch to order your perfect cake!</p>
+                        <ul>
+                            <li>Email: info@cakedelights.com</li>
+                            <li>Phone: (555) 123-4567</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
         </section>
     </main>
 
