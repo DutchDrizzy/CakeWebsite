@@ -73,6 +73,72 @@ document.addEventListener('DOMContentLoaded', () => {
         isActive = true;
     }
 
+    // Chocolate cake scroll animation in cakes section
+    const chocolateSprite = document.getElementById('chocolate-cake-sprite');
+    const chocolateWrapper = document.querySelector('.cakes-scroll-animation');
+
+    if (chocolateSprite && chocolateWrapper && !prefersReducedMotion) {
+        const chocolateFrameCount = 51;
+        const chocolateFramePath = (index) => `assets/ChocolateCake1/ChocolateCake1_${index.toString().padStart(5, '0')}.png`;
+
+        // Preload frames for smoother swapping
+        const chocolatePreloaded = [];
+        for (let i = 0; i < chocolateFrameCount; i += 1) {
+            const img = new Image();
+            img.src = chocolateFramePath(i);
+            chocolatePreloaded.push(img);
+        }
+
+        let chocolateCurrentFrame = 0;
+        let chocolateLastScrollY = window.scrollY;
+        let chocolateTicking = false;
+        let chocolateIsActive = false;
+
+        const updateChocolateFrame = (direction) => {
+            if (direction === 'down' && chocolateCurrentFrame < chocolateFrameCount - 1) {
+                chocolateCurrentFrame += 1;
+            } else if (direction === 'up' && chocolateCurrentFrame > 0) {
+                chocolateCurrentFrame -= 1;
+            }
+
+            chocolateSprite.src = chocolateFramePath(chocolateCurrentFrame);
+        };
+
+        const onChocolateScroll = () => {
+            if (!chocolateIsActive) {
+                return;
+            }
+
+            const currentY = window.scrollY;
+            if (currentY === chocolateLastScrollY) {
+                return;
+            }
+
+            const direction = currentY > chocolateLastScrollY ? 'down' : 'up';
+            chocolateLastScrollY = currentY;
+
+            if (!chocolateTicking) {
+                chocolateTicking = true;
+                window.requestAnimationFrame(() => {
+                    updateChocolateFrame(direction);
+                    chocolateTicking = false;
+                });
+            }
+        };
+
+        const chocolateObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    chocolateIsActive = entry.isIntersecting;
+                });
+            },
+            { threshold: 0.25 }
+        );
+
+        chocolateObserver.observe(chocolateWrapper);
+        document.addEventListener('scroll', onChocolateScroll, { passive: true });
+    }
+
     // Hero Mascot 2 hover animation - animates when user hovers over the image
     const heroMascot2Sprite = document.getElementById('hero-mascot-2-sprite');
     const heroMascot2Container = document.querySelector('.hero-mascot-2-scroll');
@@ -149,6 +215,69 @@ document.addEventListener('DOMContentLoaded', () => {
         // Also allow hovering directly on the image
         heroMascot2Sprite.addEventListener('mouseenter', startMascot2Animation);
         heroMascot2Sprite.addEventListener('mouseleave', stopMascot2Animation);
+    }
+
+    // Scroll-scrubbed baking tools PNG animation
+    const bakingSprite = document.getElementById('baking-tools-sprite');
+    const bakingStrip = document.querySelector('.baking-tools-strip');
+
+    if (bakingSprite && bakingStrip && !prefersReducedMotion) {
+        const frameCount = 51;
+        const framePath = (index) => `assets/BakingTools1/BakingTools1_${index.toString().padStart(5, '0')}.png`;
+
+        // Preload frames
+        const preloaded = [];
+        for (let i = 0; i < frameCount; i += 1) {
+            const img = new Image();
+            img.src = framePath(i);
+            preloaded.push(img);
+        }
+
+        let currentFrame = 0;
+        let ticking = false;
+        let isInView = false;
+
+        const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+        const updateFrameByScroll = () => {
+            ticking = false;
+            if (!isInView) return;
+
+            const rect = bakingStrip.getBoundingClientRect();
+            const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+            const totalSpan = rect.height + viewportHeight;
+            if (totalSpan <= 0) return;
+
+            const progress = clamp((viewportHeight - rect.top) / totalSpan, 0, 1);
+            const targetFrame = Math.floor(progress * (frameCount - 1));
+            if (targetFrame !== currentFrame) {
+                currentFrame = targetFrame;
+                bakingSprite.src = framePath(currentFrame);
+            }
+        };
+
+        const onScroll = () => {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(updateFrameByScroll);
+            }
+        };
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    isInView = entry.isIntersecting;
+                    if (isInView) {
+                        updateFrameByScroll();
+                    }
+                });
+            },
+            { threshold: 0 }
+        );
+
+        observer.observe(bakingStrip);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
     }
 });
 

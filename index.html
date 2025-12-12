@@ -49,6 +49,17 @@
 
         <section id="cakes" class="cakes-section">
             <h2>Our Cakes</h2>
+            <div 
+                class="cakes-scroll-animation" 
+                aria-label="Chocolate cake scroll animation"
+            >
+                <img 
+                    id="chocolate-cake-sprite" 
+                    src="assets/ChocolateCake1/ChocolateCake1_00000.png" 
+                    alt="Chocolate cake animation frame"
+                    loading="lazy"
+                >
+            </div>
             <div class="cakes-grid">
                 <div class="cake-item">
                     <model-viewer 
@@ -113,7 +124,7 @@
                 <div class="info-content">
                     <article class="info-card">
                         <h2>About Us</h2>
-                        <p>We create beautiful and delicious cakes for all occasions.</p>
+                        <p>We create beautiful and delicious cakes for all occasions. We're a non-profit bakery that was established in 2024 to help people in need. We are comprised of various volunteers who are passionate about baking and helping others. We all bring different baking flavours and techniques to the table, but we all share a common goal: to make the world a sweeter place.</p>
                     </article>
                     <article id="contact" class="info-card contact-card">
                         <h2>Contact Us</h2>
@@ -126,10 +137,25 @@
                 </div>
             </div>
         </section>
+
+        <!-- Baking tools strip -->
+        <section class="baking-tools-strip" aria-label="Baking tools animation">
+            <img 
+                id="baking-tools-sprite" 
+                class="baking-tools-frame" 
+                src="assets/BakingTools1/BakingTools1_00000.png" 
+                alt="Baking tools animation frame"
+                loading="lazy"
+            >
+        </section>
     </main>
 
     <!-- Footer -->
     <footer class="footer">
+        <video class="footer-bg-video" autoplay muted loop playsinline>
+            <source src="assets/swirl1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
         <div class="footer-content">
             <div class="footer-section">
                 <h3>BakerBots</h3>
